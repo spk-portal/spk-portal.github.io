@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><title>send</title><body>sende…<script>
+(async()=>{const u=new URLSearchParams(location.search).get('src');const b=await (await fetch(u)).blob();const buf=await b.arrayBuffer();const t=window.opener||window.parent;t.postMessage({spkImg:buf,type:b.type},'*');document.body.textContent='gesendet';setTimeout(()=>window.close(),1500);})();
+</script>
