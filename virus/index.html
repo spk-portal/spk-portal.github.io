@@ -13,7 +13,8 @@
   #crosshair::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #fff; border-radius: 50%; }
   #hitmarker { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; opacity: 0; background: linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%); }
   #hitmarker.kill { background: linear-gradient(45deg, transparent 44%, #ff4a3d 44%, #ff4a3d 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, #ff4a3d 44%, #ff4a3d 56%, transparent 56%); }
-  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(170,0,0,.8) 100%); opacity: 0; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 38%, rgba(150,0,0,.35) 62%, rgba(120,0,0,.75) 82%, rgba(70,0,0,.95) 100%); opacity: 0; pointer-events: none; }
+  #lowfog { position: absolute; inset: 0; pointer-events: none; opacity: 0; backdrop-filter: blur(7px) saturate(.6); -webkit-backdrop-filter: blur(7px) saturate(.6); -webkit-mask-image: radial-gradient(ellipse at center, transparent 42%, #000 85%); mask-image: radial-gradient(ellipse at center, transparent 42%, #000 85%); background: radial-gradient(ellipse at center, transparent 45%, rgba(110,0,0,.25) 100%); }
   #code { position: absolute; top: 12px; left: 14px; padding: 6px 12px; background: rgba(10,14,16,.6); border-radius: 8px; font-size: 13px; pointer-events: auto; cursor: pointer; }
   #code b { font-size: 17px; letter-spacing: 3px; color: #b6ff6b; }
   #fps { position: absolute; top: 14px; right: 16px; font-size: 11px; opacity: .45; }
@@ -86,7 +87,7 @@
 <div id="loading"><div style="font-size:34px;font-weight:900;letter-spacing:2px">FUCK THE <span style="color:#b6ff6b">VIRUS!</span></div><div id="loadbar"><div id="loadfill"></div></div><div id="loadtxt">Lade …</div></div>
 
 <div id="hud" class="hide">
-  <div id="crosshair"></div><div id="hitmarker"></div><div id="vignette"></div>
+  <div id="crosshair"></div><div id="hitmarker"></div><div id="lowfog"></div><div id="vignette"></div>
   <div id="code">Code: <b id="codeTxt"></b></div><div id="fps"></div>
   <div id="compass"></div>
   <div id="bossbar" class="hide"><div id="bossname"></div><div id="bossbg"><div id="bossfill"></div></div></div>
@@ -144,6 +145,6 @@
   <button id="again">Nochmal spielen</button>
 </div></div>
 <script src="lib/peerjs.min.js"></script>
-<script type="module" src="game.js?v=1796054855"></script>
+<script type="module" src="game.js?v=1796301710"></script>
 </body>
 </html>
