@@ -191,16 +191,16 @@ body.touch #volPop small { display: none; }
     <p id="menuTitle">Lauf durch den Raum und geh in ein Portal, um ein Spiel zu starten.</p>
     <label>Dein Name <input id="name" maxlength="16"></label>
     <label class="volrow">🔊 Lautstärke <span id="vVol"></span><input id="vol" type="range" min="0" max="1" step="0.05"></label>
-    <button id="bEnter" disabled>▶ Portal betreten</button>
+    <button id="bEnter" disabled>▶ Portal betreten (Raum 00000 – alle zusammen)</button>
     <div class="myc"><span id="mCodeLbl">Dein Raum-Code</span><b id="mCode">—</b></div>
     <div class="sep">MIT FREUNDEN</div>
     <div class="row">
-      <label>Code von deinem Freund <input id="code" maxlength="5" placeholder="ABCDE" autocomplete="off"></label>
-      <button id="bJoin" class="ghost" disabled>⇄ Freund beitreten</button>
+      <label>Oder eigener Raum-Code (Freunde geben denselben ein) <input id="code" maxlength="5" placeholder="z. B. PARTY" autocomplete="off"></label>
+      <button id="bJoin" class="ghost" disabled>⇄ Mit diesem Code spielen</button>
     </div>
     <div id="joinInfo"></div>
-    <button id="bOwn" class="ghost" style="font-size:14px;padding:9px">Zurück in den eigenen Raum</button>
-    <div class="help">Deine Freunde starten ihr eigenes Portal und geben deinen Raum-Code ein. Geht einer von euch in ein Portal, startet das Spiel sofort für alle im Raum. Der Computer vom Raum-Besitzer ist dann der Spiel-Server.</div>
+    <button id="bOwn" class="ghost" style="font-size:14px;padding:9px">Privater Raum (nur mit Einladung)</button>
+    <div class="help">Alle landen automatisch im Raum <b>00000</b> – wer zuerst da ist, ist der Gastgeber. Mit einem eigenen Code (z. B. PARTY) seid ihr nur unter euch. Geht einer in ein Portal, startet das Spiel für alle im Raum.<br><b>F</b> = schlagen · <b>B</b> halten = Emotes (Tanzen, Feiern, Breakdance, DJ mischen …)</div>
     <div id="touchInfo" class="touchonly"><a href="/System/start.html?liste=1" style="color:#9ff3ff">Einfache Spieleliste, DJs &amp; nächste Party</a><span id="instHint"><br>Tipp: Im Browser-Menü <b>„Zum Startbildschirm hinzufügen“</b>, dann startet das Portal wie eine App.</span></div>
     <div id="loadInfo">Lade…</div>
   </div>
