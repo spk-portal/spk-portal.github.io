@@ -1,5 +1,5 @@
 // GeisterSprechen – einfacher Offline-Cache für die App-Hülle (Radio braucht trotzdem Internet)
-const CACHE = 'geistersprechen-v4';
+const CACHE = 'geistersprechen-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return; // Radio-Streams nie cachen
   e.respondWith(
-    fetch(e.request).then(r => {
+    fetch(e.request.url, { cache: 'no-cache' }).then(r => {
       const copy = r.clone();
       caches.open(CACHE).then(c => c.put(e.request, copy));
       return r;
