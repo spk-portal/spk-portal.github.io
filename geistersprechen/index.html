@@ -70,11 +70,24 @@ ul.rit li::before{content:"✨";position:absolute;left:4px;top:8px}
 .tabs{display:flex;gap:6px;background:rgba(0,0,0,.2);padding:5px;border-radius:15px;margin:12px 0}
 .tabs button{flex:1;background:transparent;border-radius:11px;padding:9px 4px;font-weight:600;color:var(--mut);font-size:.92rem}
 .tabs button.akt{background:var(--card2);color:var(--txt)}
+/* Gerät (wie SB7 / Ovilus) */
+.geraet{background:linear-gradient(170deg,#2b2f3a,#15171d);border-radius:26px;padding:14px 16px 16px;border:2px solid #3a3f4d;box-shadow:inset 0 2px 0 #ffffff14,0 14px 30px #0008}
+.g-kopf{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.12em;font-size:.82rem;color:#c9ccd6}
+.g-modell{margin-left:auto;color:#7d8291}
+.g-led{width:10px;height:10px;border-radius:50%;background:#3a1414}
+.geraet.an .g-led{background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:puls 1s infinite}
+.g-display{background:#120606;border:2px solid #000;border-radius:10px;margin:10px 0;padding:10px 12px;box-shadow:inset 0 0 18px #000}
+.lcd{font-family:"Courier New",ui-monospace,monospace;font-weight:900;font-size:2.4rem;color:#ff3b30;text-shadow:0 0 10px #ff3b30aa,0 0 2px #ff6a5a;letter-spacing:.06em;text-align:center;white-space:nowrap;overflow:hidden}
+.lcd-klein{font-family:"Courier New",ui-monospace,monospace;font-weight:700;color:#ff6a5a;opacity:.85;text-align:center;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.geraet.ovilus .g-display{background:#04120a}
+.geraet.ovilus .lcd{color:#3dff8a;text-shadow:0 0 10px #3dff8aaa;font-size:1.8rem}
+.geraet.ovilus .lcd-klein{color:#7dffb0}
+.g-gitter{height:46px;border-radius:12px;background:radial-gradient(circle,#05060a 38%,transparent 42%) 0 0/12px 12px,#2a2d36;border:1px solid #000}
 /* Box-Anzeige */
 .box{background:linear-gradient(160deg,#171c45,#0f1433);border:1px solid #ffffff22;border-radius:24px;padding:16px;text-align:center;box-shadow:inset 0 0 40px #9fdcff18,0 10px 30px #0006}
 .anzeige{font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;color:var(--cyan);text-shadow:0 0 12px #9fdcff99;min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#viz{width:100%;height:70px;display:block;margin:8px 0}
-.untertitel{min-height:3.2em;font-size:1.35rem;font-weight:700;line-height:1.35;padding:10px;border-radius:14px;background:rgba(0,0,0,.28);margin-top:6px;display:flex;align-items:center;justify-content:center}
+#viz{width:100%;height:46px;display:block;margin:0 0 10px}
+.untertitel{margin-top:12px;min-height:3.2em;font-size:1.35rem;font-weight:700;line-height:1.35;padding:10px;border-radius:14px;background:rgba(0,0,0,.28);margin-top:6px;display:flex;align-items:center;justify-content:center}
 .untertitel .zwischen{color:var(--mut);font-weight:600}
 mark{background:linear-gradient(135deg,#ffd59e,#ffb7c8);color:#2a1c2c;border-radius:6px;padding:0 4px}
 .status{font-size:.85rem;color:var(--mut);margin-top:6px;min-height:1.2em}
@@ -176,12 +189,17 @@ code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;font-size:.92e
 
   <!-- gemeinsame Sitzung (Box + Wörter) -->
   <div id="sitzungsBereich">
-    <div class="box">
-      <div class="anzeige" id="anzeige">Bereit</div>
+    <div class="geraet" id="geraet">
+      <div class="g-kopf"><span class="g-led"></span><span id="geraetName">SPIRIT BOX</span><span class="g-modell">GS-7</span></div>
+      <div class="g-display">
+        <div class="lcd" id="lcd">FM ---.-</div>
+        <div class="lcd-klein" id="anzeige">BEREIT</div>
+      </div>
       <canvas id="viz"></canvas>
-      <div class="untertitel" id="untertitel"><span class="zwischen">Live-Untertitel erscheinen hier</span></div>
-      <div class="status" id="status"></div>
+      <div class="g-gitter"></div>
     </div>
+    <div class="untertitel" id="untertitel"><span class="zwischen">Live-Untertitel erscheinen hier</span></div>
+    <div class="status" id="status"></div>
 
     <button class="btn prim startbtn" id="bStart">▶ Start</button>
     <button class="frage" id="bFrage" disabled>🎙️ Gedrückt halten und Frage stellen</button>
@@ -202,14 +220,20 @@ code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;font-size:.92e
     <!-- Einstellungen Box -->
     <div class="card" id="einstBox">
       <h2>⚙️ Spirit-Box-Einstellungen</h2>
-      <label class="f">Verweildauer pro Sender: <b id="vDwell">600 ms</b></label>
-      <input type="range" id="rDwell" min="100" max="1500" step="50" value="600">
-      <div class="small mut">Schnell (100 ms) = kurze Fetzen wie bei der SB7 · Langsam (ab ca. 600 ms) = oft 1–3 Wörter am Stück</div>
+      <label class="f">Geschwindigkeit: <b id="vDwell">100 ms</b></label>
+      <input type="range" id="rDwell" min="50" max="1000" step="10" value="100">
+      <div class="small mut">50–150 ms = wie die SB7 · ab ca. 350 ms = längere Fetzen, öfter 2–3 Wörter</div>
       <label class="f">Richtung</label>
       <div class="seg"><button class="btn klein an" id="bVor">▶ Vorwärts</button><button class="btn klein" id="bRueck">◀ Rückwärts</button></div>
-      <label class="f">Rauschen zwischen den Sendern: <b id="vNoise">40 %</b></label>
-      <input type="range" id="rNoise" min="0" max="100" value="40">
-      <label class="chk"><input type="checkbox" id="cSprache" checked> Viel Sprache (bevorzugt Ö1, ORF-Regionalradios und Infosender)</label>
+      <label class="f">Rauschen &amp; Knistern: <b id="vNoise">55 %</b></label>
+      <input type="range" id="rNoise" min="0" max="100" value="55">
+      <label class="f">Radio-Klang (blechern / verzerrt): <b id="vBlech">60 %</b></label>
+      <input type="range" id="rBlech" min="0" max="100" value="60">
+      <label class="chk"><input type="checkbox" id="cEcho" checked> Echo-Kammer (Hall &amp; Echo wie bei Geisterjägern)</label>
+      <label class="f">Stärke der Echo-Kammer: <b id="vEcho">45 %</b></label>
+      <input type="range" id="rEcho" min="0" max="100" value="45">
+      <label class="chk"><input type="checkbox" id="cSprache" checked> Nur Wortsender (Ö1, Infosender – weniger Musik)</label>
+      <label class="chk"><input type="checkbox" id="cSender"> Echten Sendernamen anzeigen</label>
       <label class="chk"><input type="checkbox" id="cSparen"> Datensparmodus (weniger Sender gleichzeitig, für mobiles Internet)</label>
       <div class="small mut" id="senderInfo"></div>
     </div>
@@ -224,8 +248,8 @@ code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;font-size:.92e
       <input type="range" id="rInt" min="2" max="20" value="6">
       <label class="f">Höchstens so viele Wörter am Stück: <b id="vAnz">3</b></label>
       <input type="range" id="rAnz" min="1" max="3" value="3">
-      <label class="f">Rauschen im Hintergrund: <b id="vNoise2">25 %</b></label>
-      <input type="range" id="rNoise2" min="0" max="100" value="25">
+      <label class="f">Rauschen im Hintergrund: <b id="vNoise2">35 %</b></label>
+      <input type="range" id="rNoise2" min="0" max="100" value="35">
     </div>
   </div>
 
@@ -269,15 +293,16 @@ code{background:rgba(0,0,0,.35);padding:2px 6px;border-radius:6px;font-size:.92e
   <div class="card hidden" id="uHilfe">
     <h2>So funktioniert's</h2>
     <p><b>▶ Start</b> schaltet Spirit Box (oder Wortgenerator), Mikrofon und Live-Untertitel ein. Derselbe Knopf stoppt alles wieder.</p>
-    <p><b>📻 Spirit Box:</b> Die App spielt viele österreichische Radiosender gleichzeitig ab und springt blitzschnell zwischen ihnen hin und her – dazwischen kommt Rauschen, wie bei einer echten Spirit Box. Je länger die Verweildauer, desto mehr Wörter kommen am Stück durch.</p>
+    <p><b>📻 Spirit Box:</b> Die App spielt viele österreichische Radiosender gleichzeitig ab und springt blitzschnell zwischen ihnen hin und her – dazwischen kommt Rauschen, wie bei einer echten Spirit Box. Der Ton läuft durch einen Radio-Filter (blechern, verzerrt) und auf Wunsch durch eine Echo-Kammer. Je langsamer die Geschwindigkeit, desto mehr Wörter kommen am Stück durch. Die Frequenz-Anzeige ist nur Optik – welcher Sender gerade läuft, kannst du in den Einstellungen einblenden.</p>
     <p><b>💬 Wörter:</b> Der Wortgenerator wählt Wörter aus einer deutschen Liste und spricht sie aus – per Zufall oder wenn sich das Handy bewegt.</p>
     <p><b>🎙️ Fragen-Knopf:</b> Gedrückt halten, während du deine Frage stellst. Die Box wird so lange leiser. In der Mitschrift steht dann „Du: …“, danach „Box: …“. Am PC geht auch die <b>Leertaste</b>.</p>
-    <p><b>📝 Untertitel & Mitschrift:</b> Das Mikrofon hört mit, was aus dem Lautsprecher kommt, und schreibt es mit. Wird dein Name erkannt, wird er farbig hervorgehoben.</p>
-    <p><b>⏺ Aufnahme:</b> Nimmt die Sitzung über das Mikrofon auf. Mit <b>📷 Kamera dazu</b> wird ein Video daraus, mit eingeblendeten Untertiteln.</p>
+    <p><b>📝 Untertitel & Mitschrift:</b> Die Spracherkennung hört über das Mikrofon mit, was aus dem Lautsprecher kommt, und schreibt es mit. Bei schnellen Fetzen erkennt sie nicht jedes Wort. Wird dein Name erkannt, wird er farbig hervorgehoben.</p>
+    <p><b>⏺ Aufnahme:</b> Nimmt den Ton der Box direkt auf (in bester Qualität). Deine Fragen kommen mit dazu, solange du den Fragen-Knopf hältst. Mit <b>📷 Kamera dazu</b> wird ein Video daraus, mit eingeblendeten Untertiteln.</p>
     <h2>Tipps</h2>
     <p>• <b>Lautsprecher statt Kopfhörer</b> verwenden – sonst hört das Mikrofon die Box nicht und es gibt keine Untertitel.<br>
     • <b>Bildschirm anlassen</b> – wird das Handy gesperrt, schaltet es das Mikrofon ab. Die App hält den Bildschirm während einer Sitzung wach.<br>
     • <b>WLAN empfohlen</b> – die Spirit Box spielt mehrere Sender gleichzeitig und braucht ca. 3–5 MB pro Minute (Datensparmodus: weniger).<br>
+    • Auf manchen Android-Handys piept es leise, wenn die Spracherkennung neu startet.<br>
     • Live-Untertitel brauchen Internet und funktionieren am besten in <b>Chrome oder Edge</b>, auf dem iPhone in Safari.<br>
     • Am Handy kannst du die App über das Browser-Menü „Zum Startbildschirm hinzufügen“ wie eine normale App ablegen.</p>
     <h2>Ehrlich gesagt</h2>
@@ -368,7 +393,8 @@ document.querySelectorAll('#tabsHaupt button').forEach(b => b.onclick = () => {
   $('emfBereich').classList.toggle('hidden', modus !== 'emf');
   $('einstBox').classList.toggle('hidden', modus !== 'box');
   $('einstGen').classList.toggle('hidden', modus !== 'gen');
-  if (!laeuft) $('anzeige').textContent = modus === 'gen' ? 'Wortgenerator bereit' : 'Bereit';
+  $('geraet').classList.toggle('ovilus', modus === 'gen'); $('geraetName').textContent = modus === 'gen' ? 'WORT-GENERATOR' : 'SPIRIT BOX';
+  if (!laeuft) { $('lcd').textContent = modus === 'gen' ? 'OVILUS' : 'FM ---.-'; $('anzeige').textContent = 'BEREIT'; }
 });
 document.querySelectorAll('#tabsUnten button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#tabsUnten button').forEach(x => x.classList.toggle('akt', x === b));
@@ -376,19 +402,23 @@ document.querySelectorAll('#tabsUnten button').forEach(b => b.onclick = () => {
 });
 
 /* ---------------- Einstellungen ---------------- */
-const einst = Object.assign({ dwell: 600, dir: 1, noise: 40, sprache: true, sparen: false, ausl: 'zufall', int: 6, anz: 3, noise2: 25 }, lsGet('gs_einst', {}));
-function speichereEinst() { lsSet('gs_einst', einst); }
-function bindRange(id, key, out, fmt) {
-  const r = $(id); r.value = einst[key]; const upd = () => { einst[key] = +r.value; $(out).textContent = fmt(+r.value); speichereEinst(); };
+const einst = Object.assign({ dwell: 100, dir: 1, noise: 55, blech: 60, echo: true, echoStark: 45, sprache: true, sparen: false, zeigeSender: false, ausl: 'zufall', int: 6, anz: 3, noise2: 35 }, lsGet('gs_einst3', {}));
+function speichereEinst() { lsSet('gs_einst3', einst); }
+function bindRange(id, key, out, fmt, cb) {
+  const r = $(id); r.value = einst[key]; const upd = () => { einst[key] = +r.value; $(out).textContent = fmt(+r.value); speichereEinst(); if (cb) cb(); };
   r.oninput = upd; $(out).textContent = fmt(einst[key]);
 }
-bindRange('rDwell', 'dwell', 'vDwell', v => v + ' ms');
-bindRange('rNoise', 'noise', 'vNoise', v => v + ' %');
+bindRange('rDwell', 'dwell', 'vDwell', v => v + ' ms' + (v <= 150 ? ' (wie SB7)' : v <= 350 ? ' (mittel)' : ' (langsam – längere Fetzen)'));
+bindRange('rNoise', 'noise', 'vNoise', v => v + ' %', () => klangSetzen());
+bindRange('rBlech', 'blech', 'vBlech', v => v + ' %', () => klangSetzen());
+bindRange('rEcho', 'echoStark', 'vEcho', v => v + ' %', () => klangSetzen());
 bindRange('rInt', 'int', 'vInt', v => 'ca. ' + v + ' s');
 bindRange('rAnz', 'anz', 'vAnz', v => v);
-bindRange('rNoise2', 'noise2', 'vNoise2', v => v + ' %');
+bindRange('rNoise2', 'noise2', 'vNoise2', v => v + ' %', () => klangSetzen());
+$('cEcho').checked = einst.echo; $('cEcho').onchange = e => { einst.echo = e.target.checked; speichereEinst(); klangSetzen(); };
 $('cSprache').checked = einst.sprache; $('cSprache').onchange = e => { einst.sprache = e.target.checked; speichereEinst(); if (laeuft && modus === 'box') baueSenderPool(); };
 $('cSparen').checked = einst.sparen; $('cSparen').onchange = e => { einst.sparen = e.target.checked; speichereEinst(); if (laeuft && modus === 'box') baueSenderPool(); };
+$('cSender').checked = einst.zeigeSender; $('cSender').onchange = e => { einst.zeigeSender = e.target.checked; speichereEinst(); };
 function setDir(d) { einst.dir = d; speichereEinst(); $('bVor').classList.toggle('an', d === 1); $('bRueck').classList.toggle('an', d === -1); }
 $('bVor').onclick = () => setDir(1); $('bRueck').onclick = () => setDir(-1); setDir(einst.dir);
 function setAusl(a) { einst.ausl = a; speichereEinst(); $('bZufall').classList.toggle('an', a === 'zufall'); $('bBewegung').classList.toggle('an', a === 'bewegung'); }
@@ -397,7 +427,7 @@ $('bBewegung').onclick = async () => {
   if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
     try { const r = await DeviceMotionEvent.requestPermission(); if (r !== 'granted') { toast('Bewegungssensor wurde nicht erlaubt.'); return; } } catch (e) { toast('Bewegungssensor nicht verfügbar.'); return; }
   }
-  if (!('DeviceMotionEvent' in window) || !('ontouchstart' in window)) toast('Hinweis: Am PC gibt es meist keinen Bewegungssensor.');
+  if (!('ontouchstart' in window)) toast('Hinweis: Am PC gibt es meist keinen Bewegungssensor.');
   setAusl('bewegung');
 };
 setAusl(einst.ausl);
@@ -409,7 +439,7 @@ const ORF = [
   ['Radio Burgenland', 'bgl', true], ['Radio Vorarlberg', 'vbg', true], ['Hitradio Ö3', 'oe3', false], ['FM4', 'fm4', false]
 ].map(([name, k, sp]) => ({ name, url: 'https://orf-live.ors-shoutcast.at/' + k + '-q2a', sprache: sp }));
 let sender = ORF.slice();
-const SPRACH_RE = /(ö1|oe1|orf|radio (wien|nieder|ober|salzburg|tirol|steier|kärnten|kaernten|burgenland|vorarlberg)|news|nachricht|talk|info|wort|klassik radio österreich|radio maria|radio klassik stephansdom|freies radio|orange 94|radio helsinki|radio fro|proton|radio agora)/i;
+const SPRACH_RE = /(ö1|oe1|orf|radio (wien|nieder|ober|salzburg|tirol|steier|kärnten|kaernten|burgenland|vorarlberg)|news|nachricht|talk|info|wort|radio maria|radio klassik stephansdom|freies radio|orange 94|radio helsinki|radio fro|proton|radio agora)/i;
 async function ladeSender() {
   const cache = lsGet('gs_sender2', null);
   if (cache && Date.now() - cache.t < 24 * 3600e3 && cache.liste.length > 5) { sender = cache.liste; return; }
@@ -444,64 +474,103 @@ async function ladeSender() {
 }
 ladeSender().then(() => { $('senderInfo').textContent = sender.length + ' österreichische Sender verfügbar.'; });
 
-/* ---------------- Audio: Rauschen, Mikro, Visualisierung ---------------- */
-let actx = null, noiseGain = null, micStream = null, analyser = null;
+/* ---------------- Klang-Kette (wie ein echtes Spirit-Box-Radio) ----------------
+   Sender → Sprachfilter (nur Stimmbereich) → Verzerrung → Kompressor → Echo-Kammer → Lautsprecher
+   Darunter: durchgehendes Rauschen + Knistern, beim Senderwechsel kurz lauter.            */
+let actx = null, busIn = null, noiseGain = null, crackleGain = null, master = null, recDest = null, analyser = null;
+let shaper = null, dryGain = null, echoGain = null, fbGain = null, revGain = null;
+function verzerrKurve(staerke) {
+  const n = 1024, c = new Float32Array(n), k = staerke * 60 + 1;
+  for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; c[i] = (1 + k) * x / (1 + k * Math.abs(x)); }
+  return c;
+}
+function hallImpuls(sek) {
+  const len = Math.floor(actx.sampleRate * sek), b = actx.createBuffer(2, len, actx.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+  return b;
+}
 function audioStart() {
   if (!actx) {
     actx = new (window.AudioContext || window.webkitAudioContext)();
-    const len = actx.sampleRate * 2; const buf = actx.createBuffer(1, len, actx.sampleRate); const d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
-    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.6;
+    master = actx.createGain(); master.gain.value = 1;
+    const limiter = actx.createDynamicsCompressor(); limiter.threshold.value = -6; limiter.ratio.value = 12;
+    master.connect(limiter); limiter.connect(actx.destination);
+    recDest = actx.createMediaStreamDestination(); limiter.connect(recDest);
+    analyser = actx.createAnalyser(); analyser.fftSize = 256; limiter.connect(analyser);
+
+    // Sprachfilter: Bass und Höhen weg → Musik klingt dünn, Stimmen bleiben verständlich
+    busIn = actx.createGain();
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 380; hp.Q.value = 0.9;
+    const hp2 = actx.createBiquadFilter(); hp2.type = 'highpass'; hp2.frequency.value = 300;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2900; lp.Q.value = 0.9;
+    const lp2 = actx.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 3400;
+    const mitte = actx.createBiquadFilter(); mitte.type = 'peaking'; mitte.frequency.value = 1400; mitte.gain.value = 7; mitte.Q.value = 1;
+    shaper = actx.createWaveShaper(); shaper.oversample = '2x';
+    const comp = actx.createDynamicsCompressor(); comp.threshold.value = -30; comp.ratio.value = 8; comp.attack.value = 0.003; comp.release.value = 0.12;
+    const post = actx.createGain(); post.gain.value = 1.3;
+    busIn.connect(hp); hp.connect(hp2); hp2.connect(lp); lp.connect(lp2); lp2.connect(mitte); mitte.connect(shaper); shaper.connect(comp); comp.connect(post);
+
+    // trocken + Echo-Kammer (Verzögerung mit Rückkopplung) + Hall
+    dryGain = actx.createGain(); post.connect(dryGain); dryGain.connect(master);
+    const delay = actx.createDelay(1.5); delay.delayTime.value = 0.23;
+    fbGain = actx.createGain(); const dlp = actx.createBiquadFilter(); dlp.type = 'lowpass'; dlp.frequency.value = 2200;
+    echoGain = actx.createGain();
+    post.connect(delay); delay.connect(dlp); dlp.connect(fbGain); fbGain.connect(delay); dlp.connect(echoGain); echoGain.connect(master);
+    const hall = actx.createConvolver(); hall.buffer = hallImpuls(2.2); revGain = actx.createGain();
+    post.connect(hall); hall.connect(revGain); revGain.connect(master);
+
+    // Rauschen (gefiltert wie Radio-Statik) + Knistern
+    const len = actx.sampleRate * 3, nb = actx.createBuffer(1, len, actx.sampleRate), nd = nb.getChannelData(0);
+    for (let i = 0; i < len; i++) nd[i] = Math.random() * 2 - 1;
+    const ns = actx.createBufferSource(); ns.buffer = nb; ns.loop = true;
+    const nbp = actx.createBiquadFilter(); nbp.type = 'bandpass'; nbp.frequency.value = 2000; nbp.Q.value = 0.5;
     noiseGain = actx.createGain(); noiseGain.gain.value = 0;
-    src.connect(bp); bp.connect(noiseGain); noiseGain.connect(actx.destination); src.start();
+    ns.connect(nbp); nbp.connect(noiseGain); noiseGain.connect(master); ns.start();
+    const cb = actx.createBuffer(1, len, actx.sampleRate), cd = cb.getChannelData(0);
+    for (let i = 0; i < len; i++) cd[i] = Math.random() < 0.0009 ? (Math.random() * 2 - 1) : cd[i - 1] * 0.55 || 0;
+    const cs = actx.createBufferSource(); cs.buffer = cb; cs.loop = true;
+    crackleGain = actx.createGain(); crackleGain.gain.value = 0; cs.connect(crackleGain); crackleGain.connect(master); cs.start();
+    klangSetzen();
   }
   if (actx.state === 'suspended') actx.resume();
 }
-function setNoise(v, ramp = 0.01) { if (!noiseGain) return; noiseGain.gain.cancelScheduledValues(actx.currentTime); noiseGain.gain.setTargetAtTime(v, actx.currentTime, ramp); }
-async function mikroStart() {
-  if (micStream) return true;
-  try {
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
-    const src = actx.createMediaStreamSource(micStream);
-    analyser = actx.createAnalyser(); analyser.fftSize = 256; src.connect(analyser);
-    $('micDot').classList.add('live');
-    return true;
-  } catch (e) {
-    toast('Ohne Mikrofon gibt es keine Untertitel und keine Aufnahme. Bitte im Browser erlauben.', 5000);
-    return false;
-  }
+function klangSetzen() {
+  if (!actx) return;
+  shaper.curve = verzerrKurve(einst.blech / 100);
+  const e = einst.echo ? einst.echoStark / 100 : 0;
+  echoGain.gain.value = e * 0.55; fbGain.gain.value = e * 0.45; revGain.gain.value = e * 0.5; dryGain.gain.value = 1 - e * 0.25;
+  if (laeuft && !frageAktiv) setNoise(grundRauschen());
 }
-function mikroStop() {
-  if (micStream) micStream.getTracks().forEach(t => t.stop());
-  micStream = null; analyser = null; $('micDot').classList.remove('live');
+function grundRauschen() { return modus === 'gen' ? einst.noise2 / 100 * 0.22 : einst.noise / 100 * 0.18; }
+function setNoise(v, ramp = 0.008) {
+  if (!noiseGain) return; const t = actx.currentTime;
+  noiseGain.gain.cancelScheduledValues(t); noiseGain.gain.setTargetAtTime(v, t, ramp);
+  crackleGain.gain.cancelScheduledValues(t); crackleGain.gain.setTargetAtTime(v * 2.2, t, ramp);
 }
 const viz = $('viz'), vctx = viz.getContext('2d');
 function zeichneViz() {
   const w = viz.width = viz.clientWidth * devicePixelRatio, h = viz.height = viz.clientHeight * devicePixelRatio;
   vctx.clearRect(0, 0, w, h);
-  const n = 48, bw = w / n;
-  let data = null;
-  if (analyser) { data = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(data); }
+  const n = 40, bw = w / n; let data = null;
+  if (analyser && laeuft) { data = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(data); }
   for (let i = 0; i < n; i++) {
-    let v = data ? data[Math.floor(i * data.length / n * 0.8)] / 255 : 0.04 + 0.03 * Math.sin(Date.now() / 600 + i / 3);
-    const bh = Math.max(3, v * h * 0.95);
-    const g = vctx.createLinearGradient(0, h, 0, h - bh); g.addColorStop(0, '#9fdcff'); g.addColorStop(1, '#c9a7ff');
-    vctx.fillStyle = g; vctx.globalAlpha = 0.85;
-    vctx.fillRect(i * bw + bw * 0.18, (h - bh) / 2, bw * 0.64, bh);
+    const v = data ? data[Math.floor(i * data.length / n * 0.7)] / 255 : 0.05;
+    const bh = Math.max(2 * devicePixelRatio, v * h);
+    vctx.fillStyle = v > 0.75 ? '#ff5a5a' : v > 0.45 ? '#ffb347' : '#5cff9d';
+    vctx.fillRect(i * bw + bw * 0.15, h - bh, bw * 0.7, bh);
   }
-  vctx.globalAlpha = 1;
   requestAnimationFrame(zeichneViz);
 }
 requestAnimationFrame(zeichneViz);
 
 /* ---------------- Spirit Box (Sender-Sweep) ---------------- */
-let pool = [], poolIdx = 0, sweepT = null, rotT = null, senderZeiger = 0, aktSlot = null;
-function poolGroesse() { return einst.sparen ? 3 : 6; }
+let pool = [], poolIdx = 0, sweepT = null, rotT = null, senderZeiger = 0, aktSlot = null, freq = 875;
+function poolGroesse() { return einst.sparen ? 4 : 8; }
 function senderReihenfolge() {
   const misch = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
-  if (einst.sprache) { const sp = sender.filter(s => s.sprache), rest = sender.filter(s => !s.sprache); return misch(sp).concat(misch(rest)); }
-  return misch(sender);
+  const ok = sender.filter(s => !s.kaputt);
+  if (einst.sprache) { const sp = ok.filter(s => s.sprache); if (sp.length >= 3) return misch(sp); }
+  return misch(ok);
 }
 let reihenfolge = [];
 function naechsterSender() {
@@ -514,62 +583,68 @@ function naechsterSender() {
   return null;
 }
 function slotLaden(slot, st) {
-  slot.st = st; slot.bereit = false;
-  const a = slot.a;
-  a.muted = true;
-  a.src = st.url;
-  const p = a.play(); if (p && p.catch) p.catch(() => {});
+  slot.st = st; slot.bereit = false; slot.g.gain.value = 0;
+  slot.a.src = st.url;
+  const p = slot.a.play(); if (p && p.catch) p.catch(() => {});
 }
 function baueSenderPool() {
-  // vorhandene Audio-Elemente behalten (iOS: in der Start-Berührung freigeschaltet), Sender neu verteilen
   reihenfolge = senderReihenfolge(); senderZeiger = 0;
   const n = poolGroesse();
   while (pool.length < n) {
-    const a = new Audio(); a.preload = 'auto'; a.muted = true; a.setAttribute('playsinline', '');
-    const slot = { a, st: null, bereit: false, fehler: 0 };
+    const a = new Audio(); a.crossOrigin = 'anonymous'; a.preload = 'auto'; a.setAttribute('playsinline', '');
+    const g = actx.createGain(); g.gain.value = 0;
+    try { actx.createMediaElementSource(a).connect(g); } catch (e) {}
+    g.connect(busIn);
+    const slot = { a, g, st: null, bereit: false, fehler: 0 };
     a.addEventListener('playing', () => { slot.bereit = true; slot.fehler = 0; });
     a.addEventListener('error', () => {
       if (!laeuft || !slot.st) return;
       slot.bereit = false; slot.st.kaputt = true; slot.fehler++;
-      if (slot.fehler < 6) { const neu = naechsterSender(); if (neu) setTimeout(() => laeuft && slotLaden(slot, neu), 400); }
+      if (slot.fehler < 8) { const neu = naechsterSender(); if (neu) setTimeout(() => laeuft && slotLaden(slot, neu), 300); }
     });
-    // Freischalten innerhalb der Benutzer-Berührung (wichtig für iPhone)
-    const p = a.play(); if (p && p.catch) p.catch(() => {});
+    const p = a.play(); if (p && p.catch) p.catch(() => {}); // Freischalten in der Berührung
     pool.push(slot);
   }
-  while (pool.length > n) { const s = pool.pop(); s.a.pause(); s.a.removeAttribute('src'); s.a.load(); }
+  while (pool.length > n) { const s = pool.pop(); s.g.gain.value = 0; s.a.pause(); s.a.removeAttribute('src'); try { s.a.load(); } catch (e) {} }
   pool.forEach(slot => { const st = naechsterSender(); if (st) slotLaden(slot, st); });
 }
 function poolStopp() {
-  pool.forEach(s => { s.a.muted = true; s.a.pause(); s.a.removeAttribute('src'); try { s.a.load(); } catch (e) {} s.bereit = false; s.st = null; });
+  pool.forEach(s => { s.g.gain.value = 0; s.a.pause(); s.a.removeAttribute('src'); try { s.a.load(); } catch (e) {} s.bereit = false; s.st = null; });
   clearTimeout(sweepT); clearInterval(rotT); aktSlot = null;
+}
+function zeigeFreq() {
+  freq += einst.dir * 2; if (freq > 1080) freq = 875; if (freq < 875) freq = 1080;
+  $('lcd').textContent = 'FM ' + (freq / 10).toFixed(1);
 }
 function sweepSchritt() {
   if (!laeuft || modus !== 'box') return;
   const dwell = einst.dwell;
-  if (frageAktiv) { sweepT = setTimeout(sweepSchritt, 150); return; }
+  if (frageAktiv) { sweepT = setTimeout(sweepSchritt, 120); return; }
   const bereit = pool.filter(s => s.bereit);
+  const t = actx.currentTime;
+  pool.forEach(s => { s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(0, t, 0.004); });
+  zeigeFreq();
   if (!bereit.length) {
-    pool.forEach(s => s.a.muted = true);
-    setNoise(einst.noise / 100 * 0.35);
-    $('anzeige').textContent = '📡 Sender werden geladen …';
-    sweepT = setTimeout(sweepSchritt, 300); return;
+    setNoise(einst.noise / 100 * 0.5);
+    $('anzeige').textContent = 'Sender werden geladen …';
+    sweepT = setTimeout(sweepSchritt, dwell); return;
   }
   poolIdx = (poolIdx + einst.dir + bereit.length * 10) % bereit.length;
   const slot = bereit[poolIdx];
-  pool.forEach(s => s.a.muted = true);
-  const luecke = Math.min(90, Math.max(25, dwell * 0.2));
-  setNoise(einst.noise / 100 * 0.35, 0.005);
+  // kurzer Rausch-Stoß zwischen den Sendern, dann Sender durch die Statik
+  const luecke = Math.max(15, dwell * 0.3);
+  setNoise(einst.noise / 100 * 0.55, 0.003);
   sweepT = setTimeout(() => {
-    if (!laeuft || frageAktiv) { sweepT = setTimeout(sweepSchritt, 100); return; }
-    setNoise(einst.noise / 100 * 0.03, 0.01);
-    slot.a.muted = false; aktSlot = slot;
-    $('anzeige').textContent = '📻 ' + (slot.st ? slot.st.name : '');
-    sweepT = setTimeout(sweepSchritt, dwell);
+    if (!laeuft || frageAktiv) { sweepT = setTimeout(sweepSchritt, 80); return; }
+    const t2 = actx.currentTime;
+    slot.g.gain.cancelScheduledValues(t2); slot.g.gain.setTargetAtTime(1, t2, 0.005);
+    setNoise(grundRauschen(), 0.006);
+    aktSlot = slot;
+    $('anzeige').textContent = einst.zeigeSender && slot.st ? slot.st.name : 'SCAN ' + (einst.dir > 0 ? '▶' : '◀') + ' ' + dwell + ' ms';
+    sweepT = setTimeout(sweepSchritt, Math.max(10, dwell - luecke));
   }, luecke);
 }
 function rotieren() {
-  // alle 20 s einen gerade stummen Sender gegen einen neuen tauschen → mehr Abwechslung
   if (!laeuft || modus !== 'box' || pool.length < 2) return;
   const kandidaten = pool.filter(s => s !== aktSlot);
   const slot = kandidaten[Math.floor(Math.random() * kandidaten.length)];
@@ -599,13 +674,13 @@ function genSprich() {
   const text = w.join(' ');
   zeigeUntertitel(text, false);
   neueZeile('gen', text);
-  $('anzeige').textContent = '💬 ' + text;
+  $('lcd').textContent = text.toUpperCase().slice(0, 22);
   if (!('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = deutscheStimme ? deutscheStimme.lang : 'de-DE'; if (deutscheStimme) u.voice = deutscheStimme;
   u.rate = 0.85; u.pitch = 0.95; u.volume = 1;
-  ttsSpricht = true; setNoise(einst.noise2 / 100 * 0.08);
-  u.onend = u.onerror = () => { ttsSpricht = false; ttsEnde = Date.now(); if (laeuft && modus === 'gen' && !frageAktiv) setNoise(einst.noise2 / 100 * 0.25); };
+  ttsSpricht = true; setNoise(grundRauschen() * 0.3);
+  u.onend = u.onerror = () => { ttsSpricht = false; ttsEnde = Date.now(); if (laeuft && modus === 'gen' && !frageAktiv) setNoise(grundRauschen()); };
   speechSynthesis.speak(u);
 }
 function genPlanen() {
@@ -659,7 +734,7 @@ function erkennungStart() {
       const r = ev.results[i]; const text = r[0].transcript.trim(); if (!text) continue;
       const istDu = frageAktiv || Date.now() - frageEnde < 1200;
       // Während der Wortgenerator selbst spricht, nichts doppelt mitschreiben
-      if (!istDu && modus === 'gen' && (ttsSpricht || Date.now() - ttsEnde < 900)) continue;
+      if (!istDu && modus === 'gen') continue; // Wörter kennt die App selbst
       if (r.isFinal) { zeigeUntertitel(text, false); neueZeile(istDu ? 'du' : 'box', text); }
       else zeigeUntertitel(text, true);
     }
@@ -668,10 +743,12 @@ function erkennungStart() {
     if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { recSoll = false; $('status').textContent = 'Spracherkennung wurde nicht erlaubt – Untertitel sind aus.'; }
     else if (ev.error === 'network') $('status').textContent = 'Untertitel brauchen Internet.';
   };
+  rec.onaudiostart = () => $('micDot').classList.add('live');
+  rec.onaudioend = () => $('micDot').classList.remove('live');
   rec.onend = () => { if (recSoll && laeuft) setTimeout(() => { if (recSoll && laeuft) { try { rec.start(); } catch (e) {} } }, 250); };
   try { rec.start(); } catch (e) {}
 }
-function erkennungStopp() { recSoll = false; if (rec) { try { rec.stop(); } catch (e) {} } }
+function erkennungStopp() { recSoll = false; $('micDot').classList.remove('live'); if (rec) { try { rec.abort(); } catch (e) {} } }
 
 /* ---------------- Mitschrift ---------------- */
 let sitzung = null;
@@ -756,7 +833,7 @@ function mimeWahl(video) {
   return l.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
 }
 function aufnahmeStart() {
-  if (!micStream) { toast('Bitte zuerst ▶ Start drücken.'); return; }
+  if (!laeuft || !recDest) { toast('Bitte zuerst ▶ Start drücken.'); return; }
   if (!window.MediaRecorder) { toast('Aufnahme wird von diesem Browser nicht unterstützt.'); return; }
   let stream;
   recVideo = !!camStream;
@@ -785,8 +862,9 @@ function aufnahmeStart() {
     };
     loop();
     stream = recCanvas.captureStream(30);
-    micStream.getAudioTracks().forEach(t => stream.addTrack(t));
-  } else stream = micStream;
+    recDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+  } else stream = recDest.stream;
+  if (modus === 'gen') genMikroAn(); // die Computerstimme lässt sich nur übers Mikro mitschneiden
   const mime = mimeWahl(recVideo);
   try { recorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); }
   catch (e) { try { recorder = new MediaRecorder(stream); } catch (e2) { toast('Aufnahme konnte nicht gestartet werden.'); return; } }
@@ -820,6 +898,7 @@ function recUhr() {
 }
 function aufnahmeStopp() {
   if (recorder && recorder.state !== 'inactive') recorder.stop();
+  mikroAus();
   recorder = null; clearTimeout(recUhrT);
   $('bRec').classList.remove('an'); $('bRec').textContent = '⏺ Aufnahme'; $('bCam').disabled = false;
 }
@@ -872,20 +951,40 @@ $('bLampe').onclick = async () => {
   } else if (await lampeSetzen(true)) { lampeAn = true; $('bLampe').classList.add('an'); }
 };
 
+/* ---------------- Mikrofon nur bei Bedarf (Android: sonst gehen die Untertitel nicht) ---------------- */
+let micStream = null, micSrc = null;
+async function mikroAn() {
+  if (micStream || !actx) return;
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    micSrc = actx.createMediaStreamSource(micStream); micSrc.connect(recDest);
+  } catch (e) { micStream = null; }
+}
+function mikroAus() {
+  if (micSrc) { try { micSrc.disconnect(); } catch (e) {} micSrc = null; }
+  if (micStream) micStream.getTracks().forEach(t => t.stop()); micStream = null;
+}
+function genMikroAn() { mikroAn(); }
+
 /* ---------------- Fragen-Knopf ---------------- */
 function frageStart(e) {
   if (e) e.preventDefault();
   if (!laeuft || frageAktiv) return;
   frageAktiv = true; $('bFrage').classList.add('gedrueckt'); $('bFrage').textContent = '🎙️ Ich höre dir zu … (loslassen, wenn fertig)';
-  pool.forEach(s => s.a.muted = true); setNoise(0, 0.02);
+  const t = actx.currentTime;
+  pool.forEach(s => { s.g.gain.cancelScheduledValues(t); s.g.gain.setTargetAtTime(0, t, 0.01); });
+  setNoise(0, 0.02);
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  $('anzeige').textContent = '🎙️ Du sprichst …';
+  if (recorder && modus === 'box') mikroAn(); // deine Frage kommt mit in die Aufnahme
+  $('anzeige').textContent = 'DU SPRICHST …';
 }
 function frageEndeF() {
   if (!frageAktiv) return;
   frageAktiv = false; frageEnde = Date.now();
   $('bFrage').classList.remove('gedrueckt'); $('bFrage').textContent = '🎙️ Gedrückt halten und Frage stellen';
-  if (modus === 'gen') { setNoise(einst.noise2 / 100 * 0.25); $('anzeige').textContent = '💬 Ich höre …'; }
+  if (modus === 'box') mikroAus();
+  if (laeuft) setNoise(grundRauschen());
+  if (modus === 'gen') $('anzeige').textContent = 'HÖRE …';
 }
 const bF = $('bFrage');
 bF.addEventListener('pointerdown', e => { bF.setPointerCapture && bF.setPointerCapture(e.pointerId); frageStart(e); });
@@ -905,22 +1004,19 @@ async function starten() {
   if (laeuft) return;
   audioStart();
   laeuft = true;
-  // Audio-Elemente direkt in der Berührung freischalten (iPhone), danach Mikro fragen
-  if (modus === 'box') baueSenderPool();
+  if (modus === 'box') baueSenderPool(); // Audio direkt in der Berührung freischalten
   $('bStart').textContent = '⏹ Stopp'; $('bStart').classList.add('laeuft');
-  $('bFrage').disabled = false; $('status').textContent = '';
+  $('geraet').classList.add('an');
+  $('bFrage').disabled = false; $('bRec').disabled = false; $('status').textContent = '';
   sitzung = { id: 's' + Date.now(), start: Date.now(), modus, zeilen: [] };
   const alle = lsGet(mitschriftKey(), []); alle.unshift(sitzung); lsSet(mitschriftKey(), alle.slice(0, 200)); zeigeMitschrift();
   wachHalten();
-  const ok = await mikroStart();
-  if (!laeuft) return;
-  if (ok) { $('bRec').disabled = false; erkennungStart(); }
+  erkennungStart();
+  setNoise(grundRauschen());
   if (modus === 'box') {
-    $('anzeige').textContent = '📡 Sender werden geladen …';
-    sweepSchritt(); rotT = setInterval(rotieren, 20000);
+    sweepSchritt(); rotT = setInterval(rotieren, 15000);
   } else {
-    setNoise(einst.noise2 / 100 * 0.25);
-    $('anzeige').textContent = '💬 Ich höre …';
+    $('lcd').textContent = 'OVILUS'; $('anzeige').textContent = 'HÖRE …';
     setTimeout(genSprich, 1500); genPlanen();
   }
 }
@@ -928,15 +1024,16 @@ function stoppen() {
   if (!laeuft) return;
   laeuft = false;
   aufnahmeStopp();
-  erkennungStopp(); poolStopp(); clearTimeout(genT);
+  erkennungStopp(); poolStopp(); clearTimeout(genT); mikroAus();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
-  setNoise(0, 0.05); mikroStop(); frageEndeF();
+  setNoise(0, 0.05); frageEndeF();
   try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null;
   $('bStart').textContent = '▶ Start'; $('bStart').classList.remove('laeuft');
+  $('geraet').classList.remove('an');
   $('bFrage').disabled = true; $('bRec').disabled = true;
-  $('anzeige').textContent = modus === 'gen' ? 'Wortgenerator bereit' : 'Bereit';
+  $('lcd').textContent = modus === 'gen' ? 'OVILUS' : 'FM ---.-';
+  $('anzeige').textContent = 'BEREIT';
   $('untertitel').innerHTML = '<span class="zwischen">Live-Untertitel erscheinen hier</span>';
-  // leere Sitzung wieder entfernen
   if (sitzung && !sitzung.zeilen.length && profil) { lsSet(mitschriftKey(), lsGet(mitschriftKey(), []).filter(s => s.id !== sitzung.id)); }
   sitzung = null; zeigeMitschrift();
 }
