@@ -411,7 +411,7 @@ const ORF = [
 let sender = ORF.slice();
 const SPRACH_RE = /(ö1|oe1|orf|radio (wien|nieder|ober|salzburg|tirol|steier|kärnten|kaernten|burgenland|vorarlberg)|news|nachricht|talk|info|wort|klassik radio österreich|radio maria|radio klassik stephansdom|freies radio|orange 94|radio helsinki|radio fro|proton|radio agora)/i;
 async function ladeSender() {
-  const cache = lsGet('gs_sender', null);
+  const cache = lsGet('gs_sender2', null);
   if (cache && Date.now() - cache.t < 24 * 3600e3 && cache.liste.length > 5) { sender = cache.liste; return; }
   const server = ['https://de1.api.radio-browser.info', 'https://de2.api.radio-browser.info', 'https://fi1.api.radio-browser.info', 'https://nl1.api.radio-browser.info'];
   for (const s of server) {
@@ -428,6 +428,7 @@ async function ladeSender() {
         if (!url.startsWith('https://')) continue;
         if (st.codec && !/mp3|aac/i.test(st.codec)) continue;
         if (st.bitrate && st.bitrate > 192) continue;
+        if (!st.language || !/german|deutsch|austrian|bavarian/i.test(st.language)) continue; // nur deutschsprachige Sender
         const nm = st.name.trim().replace(/\s+/g, ' ');
         const kurz = nm.toLowerCase();
         // ORF-Sender sind schon in der festen Liste
@@ -436,7 +437,7 @@ async function ladeSender() {
         liste.push({ name: nm.slice(0, 40), url, sprache: SPRACH_RE.test(nm + ' ' + (st.tags || '')) });
         if (liste.length >= 70) break;
       }
-      if (liste.length > ORF.length) { sender = liste; lsSet('gs_sender', { t: Date.now(), liste }); }
+      if (liste.length > ORF.length) { sender = liste; lsSet('gs_sender2', { t: Date.now(), liste }); }
       return;
     } catch (e) { /* nächster Server */ }
   }
