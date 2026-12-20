@@ -284,7 +284,9 @@
   function tickClock() { var d = new Date(); $('clockLine').innerHTML = d.toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) + (visitors == null ? '' : ' <span>· Besucher: ' + visitors.toLocaleString('de-AT') + '</span>'); }
   tickClock(); setInterval(tickClock, 1000);
   (function () { var first = false; try { first = !sessionStorage.getItem('spk-gezaehlt'); sessionStorage.setItem('spk-gezaehlt', '1'); } catch (e) { }
-    readCounter(first).then(function (v) { visitors = v; tickClock(); }).catch(function () { }); })();
+    try { var c = JSON.parse(localStorage.getItem('spk-vis') || 'null'); if (c && typeof c.v === 'number') { visitors = c.v; tickClock(); } } catch (e) { }
+    var n = 0; (function go() { readCounter(first).then(function (v) { visitors = v; tickClock(); try { var c = JSON.parse(localStorage.getItem('spk-vis') || '{}') || {}; c.v = v; localStorage.setItem('spk-vis', JSON.stringify(c)); } catch (e) { } })
+      .catch(function () { if (n < 6) setTimeout(go, 2000 * Math.pow(2, n++)); }); })(); })();
   $('dsClose').onclick = function () { $('djSheet').classList.add('hidden'); };
   $('djSheet').onclick = function (e) { if (e.target.id === 'djSheet') $('djSheet').classList.add('hidden'); };
 })();
