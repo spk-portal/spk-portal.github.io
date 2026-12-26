@@ -1,6 +1,6 @@
 // EIDSCHWUR – Online-Koop (bis 4 Spieler) über PeerJS / WebRTC
 (function () {
-  var PREFIX = 'eidschwur-v1-';
+  var PREFIX = 'eidschwur-v2-';
   var peer = null, conns = [null, null, null, null], hostConn = null, isHost = false;
   function toUnity(type, slot, payload) {
     try { if (window.unityInstance) window.unityInstance.SendMessage('EidNet', 'OnJS', type + '|' + slot + '|' + (payload || '')); } catch (e) { console.warn(e); }
@@ -29,7 +29,7 @@
       this.leave(); isHost = false;
       peer = new Peer();
       peer.on('open', function () {
-        hostConn = peer.connect(PREFIX + code, { reliable: true });
+        hostConn = peer.connect(PREFIX + code, { reliable: true, serialization: 'raw' });
         hostConn.on('open', function () { toUnity('connected', 0, ''); });
         wire(hostConn, 0);
       });
