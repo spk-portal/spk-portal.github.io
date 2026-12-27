@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <a id="eid-dl" href="../downloads/EIDSCHWUR-Windows.zip" download style="position:fixed;top:10px;right:10px;z-index:9;background:#c9a227;color:#1a1208;font:bold 15px sans-serif;padding:9px 14px;border-radius:6px;text-decoration:none;box-shadow:0 2px 8px #0008" title="Läuft auf alten PCs besser. Online-Koop mit Browser-Spielern geht trotzdem.">&#11015; Windows-Version herunterladen (70 MB)</a>
+    <a id="eid-dl" href="../downloads/EIDSCHWUR-Windows.zip" download style="position:fixed;top:10px;right:10px;z-index:9;background:#c9a227;color:#1a1208;font:bold 15px sans-serif;padding:9px 14px;border-radius:6px;text-decoration:none;box-shadow:0 2px 8px #0008" title="Läuft auf alten PCs besser. Online-Koop mit Browser-Spielern geht trotzdem.">&#11015; Windows-Version herunterladen (72 MB)</a>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
@@ -29,7 +29,7 @@
       </div>
     </div>
     <script src="lib/peerjs.min.js"></script>
-    <script src="lib/eidnet.js?v=1798288762"></script>
+    <script src="lib/eidnet.js?v=1798329823"></script>
     <script>
       let canvas = document.querySelector("#unity-canvas");
       let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
@@ -60,12 +60,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebBuildEid.loader.js?v=1798288762";
+      var loaderUrl = buildUrl + "/WebBuildEid.loader.js?v=1798329823";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebBuildEid.data.unityweb?v=1798288762",
-        frameworkUrl: buildUrl + "/WebBuildEid.framework.js.unityweb?v=1798288762",
-        codeUrl: buildUrl + "/WebBuildEid.wasm.unityweb?v=1798288762",
+        dataUrl: buildUrl + "/WebBuildEid.data.unityweb?v=1798329823",
+        frameworkUrl: buildUrl + "/WebBuildEid.framework.js.unityweb?v=1798329823",
+        codeUrl: buildUrl + "/WebBuildEid.wasm.unityweb?v=1798329823",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
