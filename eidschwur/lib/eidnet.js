@@ -1,11 +1,11 @@
-// EIDSCHWUR – Online-Koop (bis 4 Spieler) über PeerJS / WebRTC
+// EIDSCHWUR – Online-Koop (bis 6 Spieler) über PeerJS / WebRTC
 (function () {
   var PREFIX = 'eidschwur-v2-';
-  var peer = null, conns = [null, null, null, null], hostConn = null, isHost = false;
+  var peer = null, conns = [null, null, null, null, null, null], hostConn = null, isHost = false;
   function toUnity(type, slot, payload) {
     try { if (window.unityInstance) window.unityInstance.SendMessage('EidNet', 'OnJS', type + '|' + slot + '|' + (payload || '')); } catch (e) { console.warn(e); }
   }
-  function freeSlot() { for (var i = 1; i < 4; i++) if (!conns[i]) return i; return -1; }
+  function freeSlot() { for (var i = 1; i < 6; i++) if (!conns[i]) return i; return -1; }
   function wire(conn, slot) {
     conn.on('data', function (d) { toUnity('msg', slot, String(d)); });
     conn.on('close', function () { if (isHost) { if (conns[slot] === conn) { conns[slot] = null; toUnity('leave', slot, ''); } } else toUnity('lost', 0, ''); });
@@ -38,14 +38,14 @@
     send: function (to, msg) {
       try {
         if (isHost) {
-          if (to < 0) { for (var i = 1; i < 4; i++) if (conns[i] && conns[i].open) conns[i].send(msg); }
+          if (to < 0) { for (var i = 1; i < 6; i++) if (conns[i] && conns[i].open) conns[i].send(msg); }
           else if (conns[to] && conns[to].open) conns[to].send(msg);
         } else if (hostConn && hostConn.open) hostConn.send(msg);
       } catch (e) { console.warn(e); }
     },
     leave: function () {
-      try { for (var i = 0; i < 4; i++) if (conns[i]) conns[i].close(); if (hostConn) hostConn.close(); if (peer) peer.destroy(); } catch (e) { }
-      conns = [null, null, null, null]; hostConn = null; peer = null;
+      try { for (var i = 0; i < 6; i++) if (conns[i]) conns[i].close(); if (hostConn) hostConn.close(); if (peer) peer.destroy(); } catch (e) { }
+      conns = [null, null, null, null, null, null]; hostConn = null; peer = null;
     }
   };
 })();
