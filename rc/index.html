@@ -6,6 +6,8 @@
     <title>SPK RC Camper Racing</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+      <script src="../eidschwur/lib/peerjs.min.js"></script>
+    <script src="lib/spknet.js?v=1798553741"></script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -57,12 +59,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebBuildRC.loader.js";
+      var loaderUrl = buildUrl + "/WebBuildRC.loader.js?v=1798553741";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebBuildRC.data.unityweb",
-        frameworkUrl: buildUrl + "/WebBuildRC.framework.js.unityweb",
-        codeUrl: buildUrl + "/WebBuildRC.wasm.unityweb",
+        dataUrl: buildUrl + "/WebBuildRC.data.unityweb?v=1798553741",
+        frameworkUrl: buildUrl + "/WebBuildRC.framework.js.unityweb?v=1798553741",
+        codeUrl: buildUrl + "/WebBuildRC.wasm.unityweb?v=1798553741",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -134,6 +136,7 @@
             loadingContainer.style.display = "none";
           }
         }).then((unityInstance) => {
+                window.unityInstance = unityInstance;
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
