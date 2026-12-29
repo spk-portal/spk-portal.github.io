@@ -6,6 +6,8 @@
     <title>Unity Web Player | SPK Boxen-Stapler</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+      <script src="../eidschwur/lib/peerjs.min.js"></script>
+    <script src="lib/spknet.js?v=1798555524"></script>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -57,12 +59,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/WebBuild.loader.js";
+      var loaderUrl = buildUrl + "/WebBuild.loader.js?v=1798555524";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/WebBuild.data.unityweb",
-        frameworkUrl: buildUrl + "/WebBuild.framework.js.unityweb",
-        codeUrl: buildUrl + "/WebBuild.wasm.unityweb",
+        dataUrl: buildUrl + "/WebBuild.data.unityweb?v=1798555524",
+        frameworkUrl: buildUrl + "/WebBuild.framework.js.unityweb?v=1798555524",
+        codeUrl: buildUrl + "/WebBuild.wasm.unityweb?v=1798555524",
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -134,6 +136,7 @@
             loadingContainer.style.display = "none";
           }
         }).then((unityInstance) => {
+                window.unityInstance = unityInstance;
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };
